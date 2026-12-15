@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房貸本息攤還試算 | Mortgage Calculator</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/calculator.js" defer></script>
+</head>
+<body><main>
+<header><div class="eyebrow">MORTGAGE CALCULATOR · v1.0.0</div><h1>房貸本息攤還試算</h1><p>固定年利率 · 本息平均攤還 · 逐月計息</p></header>
+<section class="panel" aria-labelledby="settings-title"><h2 id="settings-title">貸款條件</h2>
+<div class="controls">
+<div><label for="principal">貸款本金（萬元）</label><div class="field"><input id="principal" type="number" min="0" max="100000000" step="any" value="800"><span>萬元</span></div></div>
+<div><label for="rate">貸款年利率</label><div class="field"><input id="rate" type="number" min="0" max="15" step="any" value="1.7"><span>%</span></div><input aria-label="調整貸款年利率" id="rateRange" type="range" min="0" max="15" step="0.05" value="1.7"><div class="ticks"><span>0%</span><span>5%</span><span>10%</span><span>15%</span></div></div>
+<div><label for="years">貸款年限</label><div class="field"><input id="years" type="number" min="1" max="50" step="1" value="30"><span>年</span></div><input aria-label="調整貸款年限" id="yearsRange" type="range" min="1" max="50" step="1" value="30"><div class="ticks"><span>1年</span><span>10年</span><span>30年</span><span>50年</span></div></div>
+</div><p id="error" role="alert" hidden></p></section>
+<div id="results">
+<section class="panel summary" aria-labelledby="summary-title"><h2 id="summary-title">還款總覽</h2><div class="hero"><span>每月應繳金額</span><strong id="monthly">—</strong><span>新臺幣元</span></div>
+<div class="metrics"><div><span>貸款本金</span><strong id="principalTotal">—</strong></div><div><span>累計利息</span><strong class="interest" id="interestTotal">—</strong></div><div><span>總還款金額</span><strong id="paymentTotal">—</strong></div><div><span>總利息占還款比例</span><strong class="interest" id="interestRatio">—</strong></div></div>
+<div class="total-bar" id="totalBar" role="img" aria-label="本金與利息比例"><div id="principalBar" class="pbar"></div><div id="interestBar" class="ibar"></div></div><div class="legend spread"><span><i class="dot principal-dot"></i>本金 <b id="principalPercent">—</b></span><span><i class="dot interest-dot"></i>利息 <b id="interestPercent">—</b></span></div>
+</section>
+<section class="panel"><h2>每年度本金與利息變化</h2><p class="muted">每根柱代表該貸款年度的還款組成；點選柱狀圖可跳至該年度並展開逐月明細。</p><div class="legend"><span><i class="dot principal-dot"></i>本金</span><span><i class="dot interest-dot"></i>利息</span></div><div class="chart-shell"><div class="axis" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-scroll"><div id="chart" class="chart"></div></div></div><p class="axis-title">貸款年度</p></section>
+<section class="panel"><div class="section-head"><div><h2 id="annualTitle">30 年完整還款明細</h2><p class="muted">金額單位：新臺幣元。年度月繳欄為該年 12 期的平均值；點選年度展開每期明細。</p></div><div class="actions"><button type="button" id="expandAll">全部展開</button><button type="button" id="collapseAll">全部收合</button></div></div>
+<div class="table-scroll" tabindex="0" aria-label="年度還款明細表（可水平捲動）"><table id="annualTable"><thead><tr><th scope="col">貸款年度</th><th scope="col">平均月還款</th><th scope="col">平均月本金</th><th scope="col">平均月利息</th><th scope="col">本金／利息比例</th><th scope="col">年度本金</th><th scope="col">年度利息</th><th scope="col">年底剩餘本金</th></tr></thead><tbody id="annualBody"></tbody><tfoot id="annualFoot"></tfoot></table></div></section>
+<section class="panel methodology"><h2>數學計算方式</h2><p>月利率 r = 年利率 ÷ 100 ÷ 12；期數 n = 年限 × 12；P 為原始本金（元）。</p><div class="formula">M = P × r / [1 − (1 + r)<sup>−n</sup>]</div><p>若 r = 0，則 M = P / n。每期利息 = 期初剩餘本金 × r；每期本金 = 當期還款 − 當期利息；期末剩餘本金 = 期初本金 − 當期本金。</p><p class="muted">假設利率固定、無寬限期、無提前清償、無手續費。內部保留小數精度，畫面金額四捨五入至小數點後兩位，因此顯示值加總可能有些微尾差。零本金時比例顯示為 0%。實際銀行可能採不同計息與取整規則。</p></section>
+</div><footer>Mortgage Calculator v1.0.0 · 離線試算 · 不傳送任何輸入資料</footer></main></body></html>
